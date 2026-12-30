@@ -1,0 +1,19 @@
+# Keys and VPN profiles never belong in here
+*.key
+*.pem
+*.pfx
+wg*.conf
+id_*
+authorized_keys
+
+# Firewall backups contain secrets
+config-*.xml
+*.bak
+
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Editable diagram files stay private
+*.drawio
+*.excalidraw*

@@ -1,0 +1,26 @@
+# ~/.ssh/config on an admin's laptop.
+# "ssh dc01" goes through the bastion on its own, and the private key never leaves the laptop.
+
+Host bastion
+    HostName 172.16.10.10
+    User patrick
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes
+
+Host dc01
+    HostName 172.16.20.30
+    User patrick
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump bastion
+
+Host iweb
+    HostName 172.16.20.10
+    User patrick
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump bastion
+
+Host idb
+    HostName 172.16.20.20
+    User patrick
+    IdentityFile ~/.ssh/id_ed25519
+    ProxyJump bastion

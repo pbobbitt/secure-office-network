@@ -1,0 +1,5 @@
+#!/bin/sh
+# /usr/local/etc/rc.syshook.d/start/99-wireguard-delay on OPNsense (needs chmod +x)
+# Waits for the WAN adapter to come up, then restarts WireGuard.
+sleep 30
+configctl wireguard restart
