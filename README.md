@@ -27,7 +27,7 @@ The web server I wanted in the first place was one of the last things I built.
 ## Admins go through the VPN, then the bastion
 
 <p align="center"><img src="assets/vpn-then-ssh.gif" width="100%" alt="With WireGuard inactive, ssh bastion times out. After the VPN is turned on, the same command logs in to the bastion host."></p>
-<p align="center"><i>The same command with the VPN off, then on. I cut out the waiting and covered the VPN's public keys.</i></p>
+<p align="center"><i>The same command with the VPN off, then on.</i></p>
 
 With the VPN off, the bastion doesn't answer at all. With it on, the only thing an admin can reach is SSH on that one server. I tried it from a different location too, and it worked the same way.
 
