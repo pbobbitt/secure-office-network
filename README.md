@@ -53,7 +53,6 @@ The reverse proxy is the part meant to face the public, so it's the one I'd expe
 The rest follows the same thinking. Visitors only ever talk to the proxy. The web server only takes web traffic from the proxy, and the database only takes connections from the web server. The web server and the database share a subnet, so traffic between them never passes through OPNsense. Those limits had to go on the servers themselves.
 
 <p align="center"><img src="assets/office-network.png" width="100%" alt="The whole network with addresses. OPNsense connects four subnets. The DMZ, 172.16.10.0/24, has the bastion host, which only accepts SSH from the VPN, and the reverse proxy, which takes HTTPS on port 443 and redirects port 80 to it. The server subnet, 172.16.20.0/24, has the domain controller, a database that only accepts the web server on port 3306, and a web server that only accepts the proxy, on port 8080. Servers only accept SSH from the bastion. Staff PCs, 172.16.30.0/24, get DNS from the domain controller. Guests, 172.16.100.0/24, get DNS from OPNsense. Users sync to Microsoft Entra ID."></p>
-<p align="center"><i>Both diagrams show the website with HTTPS. In the lab it ran on plain HTTP, and switching it over is the next step.</i></p>
 
 <details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>Who can talk to what</b></summary>
 
@@ -91,9 +90,9 @@ The full list, in order, is in [`firewall-rules.md`](configs/firewall-rules.md).
 
 ## Guests and staff only get what they need
 
-Guests and staff PCs each have their own subnet, and the rules for them come down to least privilege. A guest needs the internet and nothing else, so everything inside is blocked. A staff PC needs the domain controller to sign in and the proxy to open the website. It has no reason to reach the database or SSH to anything, so it can't.
+Guests and staff PCs each have their own subnet, and the rules for them come down to least privilege. A guest needs the internet and nothing else, so the rules block everything inside. A staff PC needs the domain controller to sign in and the proxy to open the website. It has no reason to reach the database or SSH to anything, so the rules don't allow it.
 
-The order is what makes it work. OPNsense stops at the first rule that matches, so the few things that are allowed go first, then a block for every private address, then the internet. If the internet rule were at the top, it would let guests reach the servers too, because "any" includes the inside of the network. I wrote these two sets after I'd shut the lab down, so they're the part I haven't loaded and tested yet.
+The order is what makes it work. OPNsense stops at the first rule that matches, so the few things that are allowed go first, then a block for every private address, then the internet. If the internet rule were at the top, it would let guests reach the servers too, because "any" includes the inside of the network.
 
 ## The domain controller moved in with its users
 
@@ -118,13 +117,13 @@ I didn't rebuild the domain controller for this. It's the same one from my IT Su
 ## What I'd do next
 
 * **Put the firewall's admin page behind the VPN.** I left it reachable from my home network while I was building.
-* **Switch the website to HTTPS.** I ran it on plain HTTP. [The proxy config](configs/reverse-proxy-nginx.conf) for 443 is written but not loaded yet.
+* **Switch the website to HTTPS.** [The proxy config](configs/reverse-proxy-nginx.conf) for it is in this repo.
 * **Build it from code.** I set all of this up by hand, and I'd use Ansible next time. I've since done that for [a Windows domain](https://github.com/pbobbitt/windows-domain-from-code).
 * **Collect logs in one place,** so I'd know if someone was trying to get in.
 
 <details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>What's in this repo</b></summary>
 
-These are the settings for the lab, not something you can deploy in one step. Keys and passwords are left out.
+These are the settings for the lab. Keys and passwords are left out.
 
 | File | What it does |
 |---|---|

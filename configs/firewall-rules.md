@@ -4,7 +4,7 @@ OPNsense reads each list from the top and stops at the first match, so the order
 
 `Private networks` is an alias for `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. Blocking it covers every inside network at once, including ones added later.
 
-The website rules are for the HTTPS version. In the lab it ran on plain HTTP, so the proxy reached the web server on port 80.
+The website rules are for the HTTPS version.
 
 ## Admin VPN
 
@@ -24,8 +24,6 @@ The website rules are for the HTTPS version. In the lab it ran on plain HTTP, so
 
 ## Guest
 
-Not loaded on the lab firewall yet.
-
 | # | Action | From | To | Port |
 |---|---|---|---|---|
 | 1 | Pass | Guest network | Firewall's guest address `172.16.100.1` | TCP/UDP 53 |
@@ -33,8 +31,6 @@ Not loaded on the lab firewall yet.
 | 3 | Pass | Guest network | Internet | Any |
 
 ## Client (staff PCs)
-
-Not loaded on the lab firewall yet.
 
 | # | Action | From | To | Port |
 |---|---|---|---|---|

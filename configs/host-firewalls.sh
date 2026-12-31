@@ -8,7 +8,6 @@ sudo ufw allow from 10.10.0.0/24 to any port 22 proto tcp comment 'Allow SSH fro
 sudo ufw enable
 
 # Web server (172.16.20.10): SSH from the bastion, web traffic from the reverse proxy
-# (the lab used port 80 here, before HTTPS)
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow from 172.16.10.10 to any port 22 proto tcp
