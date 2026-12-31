@@ -26,12 +26,14 @@ The web server I wanted in the first place was one of the last things I built.
 
 ## Admins go through the VPN, then the bastion
 
+**This is the same idea as a bastion host in AWS or Azure**, which is a big part of why I wanted to build one.
+
 <p align="center"><img src="assets/vpn-then-ssh.gif" width="100%" alt="With WireGuard inactive, ssh bastion times out. After the VPN is turned on, the same command logs in to the bastion host."></p>
 <p align="center"><i>The same command with the VPN off, then on.</i></p>
 
 With the VPN off, the bastion doesn't answer at all. With it on, the only thing an admin can reach is SSH on that one server. I tried it from a different location too, and it worked the same way.
 
-From there, `ssh dc01` goes through the bastion to the domain controller in one step. The private key stays on the admin's laptop, so there isn't one sitting on the bastion for someone to steal. This is the same idea as a bastion host in AWS or Azure, which is a big part of why I wanted to build one.
+From there, `ssh dc01` goes through the bastion to the domain controller in one step. The private key stays on the admin's laptop, so there isn't one sitting on the bastion for someone to steal.
 
 <details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>How I tested the login</b></summary>
 
